@@ -1,0 +1,34 @@
+#!/bin/bash
+
+#=================================================
+# IMPORT GENERIC HELPERS
+#=================================================
+
+source /usr/share/yunohost/helpers
+
+ynh_abort_if_errors
+
+#=================================================
+# SPECIFIC SETTERS
+#=================================================
+
+# These settings are baked into the systemd unit, so re-render it after any change
+set__fetch_mode() {
+	ynh_app_setting_set --key=fetch_mode --value="$fetch_mode"
+	[[ "$fetch_mode" == "local" ]] && local freetar_local=1 || local freetar_local=0
+	ynh_app_setting_set --key=freetar_local --value="$freetar_local"
+	ynh_config_add_systemd
+}
+
+set__cache_mode() {
+	ynh_app_setting_set --key=cache_mode --value="$cache_mode"
+	ynh_config_add_systemd
+}
+
+set__cache_timeout() {
+	ynh_app_setting_set --key=cache_timeout --value="$cache_timeout"
+	ynh_config_add_systemd
+}
+
+#=================================================
+ynh_app_config_run "$1"

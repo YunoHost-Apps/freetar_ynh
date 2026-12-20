@@ -1,0 +1,69 @@
+#!/bin/bash
+
+#=================================================
+# IMPORT GENERIC HELPERS
+#=================================================
+
+source _common.sh
+source /usr/share/yunohost/helpers
+
+#=================================================
+# STOP SYSTEMD SERVICE
+#=================================================
+ynh_script_progression "Stopping $app's systemd service..."
+
+ynh_systemctl --service="$app" --action="stop"
+
+#=================================================
+# ENSURE DOWNWARD COMPATIBILITY
+#=================================================
+ynh_script_progression "Ensuring downward compatibility..."
+
+ynh_app_setting_set_default --key=cache_mode --value="disk"
+ynh_app_setting_set_default --key=cache_timeout --value=3600
+ynh_app_setting_set_default --key=fetch_mode --value="proxy"
+ynh_app_setting_set --key=freetar_local --value=$([[ "$(ynh_app_setting_get --key=fetch_mode)" == "local" ]] && echo 1 || echo 0)
+
+#=================================================
+# DOWNLOAD, CHECK AND UNPACK SOURCE
+#=================================================
+ynh_script_progression "Upgrading source files..."
+
+ynh_setup_source --dest_dir="$install_dir" --full_replace
+
+rm -rf "$install_dir/src" "$install_dir/venv"
+mv "$install_dir"/freetar-*/ "$install_dir/src"
+chown -R "$app:$app" "$install_dir"
+
+#=================================================
+# INSTALL PYTHON VIRTUAL ENVIRONMENT
+#=================================================
+ynh_script_progression "Reinstalling Python virtualenv and dependencies (this may take a few minutes)..."
+
+python_app_install
+
+#=================================================
+# REAPPLY SYSTEM CONFIGURATION
+#=================================================
+ynh_script_progression "Upgrading system configurations related to $app..."
+
+ynh_config_add_nginx
+
+ynh_config_add_systemd
+
+yunohost service add "$app" --description="freetar, alternative frontend to Ultimate Guitar" --log="/var/log/$app/$app.log"
+
+ynh_config_add_logrotate
+
+#=================================================
+# START SYSTEMD SERVICE
+#=================================================
+ynh_script_progression "Starting $app's systemd service..."
+
+ynh_systemctl --service="$app" --action="start" --wait_until="Running freetar .* backend on" --timeout=120
+
+#=================================================
+# END OF SCRIPT
+#=================================================
+
+ynh_script_progression "Upgrade of $app completed"

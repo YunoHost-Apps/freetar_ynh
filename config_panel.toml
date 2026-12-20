@@ -1,0 +1,37 @@
+#:schema https://raw.githubusercontent.com/YunoHost/apps/main/schemas/config_panel.v1.schema.json
+
+version = "1.0"
+
+[main]
+name.en = "freetar configuration"
+name.fr = "Configuration de freetar"
+services = ["__APP__"]
+
+    [main.behaviour]
+    name.en = "Behaviour"
+    name.fr = "Comportement"
+
+        [main.behaviour.cache_mode]
+        ask.en = "Tab cache backend"
+        ask.fr = "Backend du cache des tabs"
+        type = "select"
+        choices.ram = "Memory"
+        choices.disk = "Disk"
+        choices.off = "Disabled"
+        help.en = "Disk keeps cached tabs across restarts (stored in the app data dir)."
+        help.fr = "Disque conserve le cache entre les redémarrages (dans le dossier de données de l'app)."
+
+        [main.behaviour.cache_timeout]
+        ask.en = "Tab cache duration (seconds)"
+        ask.fr = "Durée du cache des tabs (secondes)"
+        type = "number"
+        min = 0
+        help.en = "0 means the cache never expires."
+        help.fr = "0 signifie que le cache n'expire jamais."
+
+        [main.behaviour.fetch_mode]
+        ask.en = "Fetch tabs directly from Ultimate Guitar"
+        ask.fr = "Récupérer les tabs directement depuis Ultimate Guitar"
+        type = "boolean"
+        help.en = "Off (default): relay requests through the public freetar proxy instances. On: fetch directly from ultimate-guitar.com, which may get this server's IP blocked."
+        help.fr = "Désactivé (défaut) : relais via les instances publiques du proxy freetar. Activé : requêtes directes vers ultimate-guitar.com, au risque que l'IP du serveur soit bloquée."

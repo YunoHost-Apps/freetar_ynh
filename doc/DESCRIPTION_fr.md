@@ -1,0 +1,1 @@
+freetar est un frontend léger et sans publicité alternatif à ultimate-guitar.com, dans l'esprit d'Invidious. Cherchez des tabs et accords, parcourez-les dans une interface épurée avec mode sombre et défilement automatique, et gardez vos favoris dans le stockage local du navigateur — sans compte, rien n'est envoyé au serveur.
