@@ -1,0 +1,11 @@
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -4,7 +4,7 @@
+ description = "an alternative frontend to ultimate-guitar.com"
+ authors = [{ name = "kmille", email = "github@androidloves.me" }]
+ readme = "README.md"
+-requires-python = ">=3.11.5"
++requires-python = ">=3.11"
+ dependencies = [
+     "requests[socks]>=2.32.3",
+     "beautifulsoup4>=4.12.0",
