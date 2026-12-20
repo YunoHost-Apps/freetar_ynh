@@ -31,8 +31,9 @@ ynh_script_progression "Upgrading source files..."
 
 ynh_setup_source --dest_dir="$install_dir" --full_replace
 
-rm -rf "$install_dir/src" "$install_dir/venv"
-mv "$install_dir"/freetar-*/ "$install_dir/src"
+mkdir -p "$install_dir/src"
+find "$install_dir" -mindepth 1 -maxdepth 1 ! -name src ! -name venv -exec mv {} "$install_dir/src/" \;
+rm -rf "$install_dir/venv"
 chown -R "$app:$app" "$install_dir"
 
 #=================================================

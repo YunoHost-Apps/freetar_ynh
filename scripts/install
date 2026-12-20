@@ -24,8 +24,8 @@ ynh_script_progression "Setting up source files..."
 
 ynh_setup_source --dest_dir="$install_dir"
 
-rm -rf "$install_dir/src"
-mv "$install_dir"/freetar-*/ "$install_dir/src"
+mkdir -p "$install_dir/src"
+find "$install_dir" -mindepth 1 -maxdepth 1 ! -name src -exec mv {} "$install_dir/src/" \;
 chown -R "$app:$app" "$install_dir"
 
 #=================================================
