@@ -22,7 +22,8 @@ ynh_script_progression "Ensuring downward compatibility..."
 ynh_app_setting_set_default --key=cache_mode --value="disk"
 ynh_app_setting_set_default --key=cache_timeout --value=3600
 ynh_app_setting_set_default --key=fetch_mode --value="proxy"
-ynh_app_setting_set --key=freetar_local --value=$([[ "$(ynh_app_setting_get --key=fetch_mode)" == "local" ]] && echo 1 || echo 0)
+if [[ "$(ynh_app_setting_get --key=fetch_mode)" == "local" ]]; then freetar_local=1; else freetar_local=0; fi
+ynh_app_setting_set --key=freetar_local --value="$freetar_local"
 
 #=================================================
 # DOWNLOAD, CHECK AND UNPACK SOURCE

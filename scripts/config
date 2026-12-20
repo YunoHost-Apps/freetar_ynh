@@ -15,7 +15,7 @@ ynh_abort_if_errors
 # These settings are baked into the systemd unit, so re-render it after any change
 set__fetch_mode() {
 	ynh_app_setting_set --key=fetch_mode --value="$fetch_mode"
-	[[ "$fetch_mode" == "local" ]] && local freetar_local=1 || local freetar_local=0
+	if [[ "$fetch_mode" == "local" ]]; then freetar_local=1; else freetar_local=0; fi
 	ynh_app_setting_set --key=freetar_local --value="$freetar_local"
 	ynh_config_add_systemd
 }
