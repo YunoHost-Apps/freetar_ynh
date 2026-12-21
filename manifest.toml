@@ -20,7 +20,7 @@ code = "https://github.com/kmille/freetar"
 yunohost = ">= 12.1.17"
 helpers_version = "2.1"
 architectures = "all"
-multi_instance = true
+multi_instance = false
 ldap = "not_relevant"
 sso = "not_relevant"
 disk = "50M"
