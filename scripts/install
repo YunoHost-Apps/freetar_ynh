@@ -7,10 +7,6 @@
 source _common.sh
 source /usr/share/yunohost/helpers
 
-if [[ "$path" != "/" ]]; then
-    ynh_die --message="freetar only works at the root of a domain (upstream templates hardcode absolute URLs)."
-fi
-
 #=================================================
 # INITIALIZE AND STORE SETTINGS
 #=================================================
