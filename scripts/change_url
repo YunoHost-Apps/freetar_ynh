@@ -8,14 +8,6 @@ source _common.sh
 source /usr/share/yunohost/helpers
 
 #=================================================
-# GUARD ROOT-ONLY CONSTRAINT
-#=================================================
-
-if [ "$path" != "/" ]; then
-    ynh_die --message="freetar only works at the root of a domain (upstream templates hardcode absolute URLs)."
-fi
-
-#=================================================
 # STOP SYSTEMD SERVICE
 #=================================================
 ynh_script_progression "Stopping $app's systemd service..."
