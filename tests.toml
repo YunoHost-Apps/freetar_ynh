@@ -5,6 +5,4 @@ test_format = 1.0
 [default]
 
     # Upstream templates hardcode absolute URLs: the app only works at the root of a domain
-    exclude = ["install.subdir", "change_url"]
-
-    args.path = "/"
+    exclude = ["install.subdir"]

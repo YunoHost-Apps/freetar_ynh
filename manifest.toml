@@ -17,25 +17,22 @@ website = "https://freetar.de"
 code = "https://github.com/kmille/freetar"
 
 [integration]
-yunohost = ">= 12.1.17"
+yunohost = ">= 12.1.40"
 helpers_version = "2.1"
 architectures = "all"
 multi_instance = false
+
 ldap = "not_relevant"
 sso = "not_relevant"
+
 disk = "50M"
 ram.build = "200M"
 ram.runtime = "100M"
 
 [install]
+
     [install.domain]
     type = "domain"
-
-    [install.path]
-    type = "path"
-    default = "/"
-    help.en = "freetar only works at the root of a domain (its templates hardcode absolute URLs). Install with path / on a dedicated domain or subdomain."
-    help.fr = "freetar ne fonctionne qu'à la racine d'un domaine (URLs absolues codées en dur). Installer avec le chemin / sur un domaine ou sous-domaine dédié."
 
     [install.init_main_permission]
     type = "group"
